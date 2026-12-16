@@ -529,6 +529,7 @@
       "I love you at salamat sa mga libreng walang sumbat",
       "I love how you make my heart feel at home.",
       "I love your laugh - it's one of my favorite sounds.",
+      "I love you kasi isa ka sa mga naniniwala sakin baby",
       "I love kasi pinapatatag mo ako sa tuwing nanghihina ako",
       "I love that you try, even when days are hard.",
       "I love how you make me want to be better.",
@@ -539,6 +540,9 @@
       "Kahit simple lang, ang saya basta ikaw kasama ko.",
       "I love how your presence calms me down.",
       "I love you on your best days and your bad days too.",
+      "I love you even though I was hard to love yet you always give your 100%",
+      "I love you for always giving me butterflies yieee",
+      "I love you kasi love moko kahit na napaka cry baby ko",
       "I love the way you make love feel real and safe."
     ];
 
