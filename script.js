@@ -1,4 +1,4 @@
-﻿/**
+/**
  * A Letter for You, Baby ❤️
  * Handles:
  * - Envelope opening + letter reveal
@@ -507,6 +507,81 @@
   }
 
   // --------------------------------------------------
+  // Random reasons I love you
+  // --------------------------------------------------
+  function setupReasonGenerator() {
+    const btn = document.getElementById('reasonBtn');
+    const textEl = document.getElementById('reasonText');
+    const countEl = document.getElementById('reasonCount');
+    const display = document.getElementById('reasonDisplay');
+    const card = document.querySelector('.reasons-card');
+    if (!btn || !textEl) return;
+
+    const reasons = [
+      "I love how you make ordinary days feel lighter.",
+      "I love you kasi palagi mo akong iniisip",
+      "I love you kasi ang stay ka kahit ganito ako.",
+      "I love your smile (yes, kahit na tampo ka).",
+      "I love you even when I don't know the perfect words.",
+      "I love You kahit na palagi mo akong tinatarayan kahit ilang minutes palang tayo magkausap",
+      "I love the way you care, even in the little things.",
+      "I love You kahit kakagising mo palang at bed look pa",
+      "I love you at salamat sa mga libreng walang sumbat",
+      "I love how you make my heart feel at home.",
+      "I love your laugh - it's one of my favorite sounds.",
+      "I love kasi pinapatatag mo ako sa tuwing nanghihina ako",
+      "I love that you try, even when days are hard.",
+      "I love how you make me want to be better.",
+      "I love you kasi kahit maraming iba palagi mo akong pinipili dati",
+      "Kapag pagod ako, ikaw pa rin yung pahinga ko.",
+      "I love your cute side, your strong side, and everything in between.",
+      "I love how you remember the little details.",
+      "Kahit simple lang, ang saya basta ikaw kasama ko.",
+      "I love how your presence calms me down.",
+      "I love you on your best days and your bad days too.",
+      "I love the way you make love feel real and safe."
+    ];
+
+    let lastIndex = 0;
+    let shown = 1;
+
+    function pickReason() {
+      if (reasons.length === 1) return 0;
+      let index = Math.floor(Math.random() * reasons.length);
+      while (index === lastIndex) index = Math.floor(Math.random() * reasons.length);
+      lastIndex = index;
+      return index;
+    }
+
+    function popHearts() {
+      if (prefersReducedMotion()) return;
+      for (let i = 0; i < 4; i++) window.setTimeout(createFloatingHeart, i * 100);
+    }
+
+    btn.addEventListener('click', () => {
+      const index = pickReason();
+      textEl.textContent = reasons[index];
+      shown += 1;
+      if (countEl) countEl.textContent = String(Math.min(shown, 99));
+
+      if (display) {
+        display.classList.remove('is-changing');
+        void display.offsetWidth; // restart animation
+        display.classList.add('is-changing');
+      }
+
+      if (card && !prefersReducedMotion()) {
+        card.animate([
+          { transform: 'translateY(0px)' },
+          { transform: 'translateY(-2px)' },
+          { transform: 'translateY(0px)' }
+        ], { duration: 260, easing: 'ease-out' });
+      }
+
+      popHearts();
+    });
+  }
+  // --------------------------------------------------
   // Memories slideshow
   // --------------------------------------------------
   function setupSlideshow() {
@@ -578,6 +653,7 @@
     safeRun(setupLetterOpen, 'Letter open setup');
     safeRun(setupHugButton, 'Hug button setup');
     safeRun(setupSlideshow, 'Slideshow setup');
+    safeRun(setupReasonGenerator, 'Reason generator setup');
     safeRun(setupRevealObserver, 'Reveal observer setup');
     safeRun(startFloatingHearts, 'Floating hearts');
     safeRun(startFloatingBalloons, 'Floating balloons');

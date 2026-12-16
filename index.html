@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -265,6 +265,44 @@
         </div>
       </section>
 
+      <!-- SECTION 3.7: RANDOM REASONS I LOVE YOU -->
+      <section class="letter-section section-reasons" id="reasons" aria-labelledby="reasons-heading">
+        <div class="reasons-card reveal">
+          <div class="card-top-ornament" aria-hidden="true">
+            <span class="ornament-line"></span>
+            <span class="ornament-heart">❤</span>
+            <span class="ornament-line"></span>
+          </div>
+
+          <p class="section-tag reveal">A little mood lift</p>
+          <h2 class="section-heading reveal" id="reasons-heading">Tap for a Random Reason I Love You</h2>
+          <p class="reasons-intro reveal">For the moments you need a smile (or when you just want to feel how loved you are).</p>
+
+          <div class="reasons-layout">
+            <div class="reason-display reveal" id="reasonDisplay" aria-live="polite">
+              <p class="reason-label">Reason #<span id="reasonCount">1</span></p>
+              <p class="reason-text" id="reasonText">I love how you make ordinary days feel lighter.</p>
+            </div>
+
+            <div class="meme-polaroid reveal">
+              <div class="meme-photo-wrap">
+                <img src="assets/photos/cat-meme.jpg" alt="Cute cat meme" class="meme-photo" loading="lazy" decoding="async">
+                <span class="meme-sticker meme-sticker-heart" aria-hidden="true">💗</span>
+                <span class="meme-sticker meme-sticker-sparkle" aria-hidden="true">✨</span>
+              </div>
+              <p class="meme-caption">me trying to make you smile like this</p>
+            </div>
+          </div>
+
+          <div class="reasons-actions reveal">
+            <button id="reasonBtn" class="btn-secondary reason-btn" type="button" aria-describedby="reasonText">
+              <span class="btn-text">Give Me a Reason</span>
+              <span class="btn-icon" aria-hidden="true">💖</span>
+            </button>
+            <p class="reason-mini-note">P.S. May kasamang cute cat kasi deserve mo ngumiti.</p>
+          </div>
+        </div>
+      </section>
       <!-- SECTION 4: CLOSING MESSAGE -->
       <section class="letter-section section-closing" id="closing" aria-labelledby="closing-heading">
         <div class="closing-card reveal">
@@ -298,7 +336,7 @@
           <p class="hug-subtext reveal">No pressure, just a little warmth from me.</p>
 
           <button id="hugBtn" class="btn-secondary reveal" type="button" aria-expanded="false" aria-controls="hugReveal">
-            <span class="btn-text">One Last Hug?</span>
+            <span class="btn-text">Virtual Hug?</span>
             <span class="btn-icon" aria-hidden="true">🥺</span>
           </button>
 
@@ -337,3 +375,4 @@
   <script src="script.js"></script>
 </body>
 </html>
+
